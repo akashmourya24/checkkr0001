@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery & Payment | Natgrain Mustard Oil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #005baa;
+            --accent: #e11c1c;
+            --muted: #6b7280;
+            --text: #111827;
+            --bg: #f5f7fb;
+            --card: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Manrope', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--card);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            height: 54px;
+            width: auto;
+        }
+
+        .nav a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 24px 60px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            margin-bottom: 10px;
+        }
+
+        .lead {
+            color: var(--muted);
+            margin-bottom: 32px;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 32px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: 0 25px 40px rgba(15, 23, 42, 0.08);
+        }
+
+        .card h2 {
+            margin-bottom: 18px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        input, textarea, select {
+            border: 1px solid rgba(15, 23, 42, 0.15);
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .summary-list {
+            list-style: none;
+            border-top: 1px solid rgba(15, 23, 42, 0.08);
+            margin-top: 18px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+        }
+
+        .summary-item strong {
+            font-size: 1rem;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 22px;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .pay-btn {
+            width: 100%;
+            margin-top: 24px;
+            padding: 16px;
+            border-radius: 16px;
+            border: none;
+            background: var(--accent);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 20px 35px rgba(225, 28, 28, 0.35);
+        }
+
+        .info-note {
+            background: #fff6f6;
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-top: 16px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        @media (max-width: 900px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav">
+            <img src="images/natgrain.png" alt="Natgrain Mustard Oil" class="logo">
+            <a href="shop.html">← Back to Shop</a>
+        </div>
+    </header>
+
+    <main>
+        <h1>Delivery & Payment</h1>
+        <p class="lead">Secure checkout powered by Razorpay. Fill in your delivery details and confirm your order.</p>
+
+        <div id="emptyState" class="card empty-state" style="display:none;">
+            <p>Your bag is empty. Head back to the shop to add fresh Natgrain mustard oil packs.</p>
+            <a href="shop.html">Return to Shop</a>
+        </div>
+
+        <div class="checkout-grid" id="checkoutContent" style="display:none;">
+            <section class="card">
+                <h2>Delivery Details</h2>
+                <form id="detailsForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="customerName">Full Name</label>
+                            <input type="text" id="customerName" required placeholder="e.g. Priya Sharma">
+                        </div>
+                        <div class="form-group">
+                            <label for="customerEmail">Email</label>
+                            <input type="email" id="customerEmail" required placeholder="you@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPhone">Phone</label>
+                            <input type="tel" id="customerPhone" required placeholder="+91 9876543210">
+                        </div>
+                        <div class="form-group">
+                            <label for="customerCity">City</label>
+                            <input type="text" id="customerCity" required placeholder="Mumbai">
+                        </div>
+                        <div class="form-group">
+                            <label for="customerState">State</label>
+                            <select id="customerState" required>
+                                <option value="" disabled selected>Select State</option>
+                                <option>Maharashtra</option>
+                                <option>Delhi</option>
+                                <option>Gujarat</option>
+                                <option>Punjab</option>
+                                <option>Haryana</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPin">PIN Code</label>
+                            <input type="text" id="customerPin" required placeholder="400001">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top:18px;">
+                        <label for="customerAddress">Full Address</label>
+                        <textarea id="customerAddress" required placeholder="House / Street / Landmark"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerNotes">Order Notes (optional)</label>
+                        <textarea id="customerNotes" placeholder="Delivery instructions, preferred time, etc."></textarea>
+                    </div>
+                </form>
+            </section>
+
+            <aside class="card">
+                <h2>Order Summary</h2>
+                <ul class="summary-list" id="summaryList"></ul>
+                <div class="total-row">
+                    <span>Total Payable</span>
+                    <span id="summaryTotal">₹0</span>
+                </div>
+                <button class="pay-btn" id="payBtn">Pay Securely with Razorpay</button>
+                <p class="info-note">All payments are processed via secure Razorpay gateway. You will receive an instant confirmation email.</p>
+            </aside>
+        </div>
+    </main>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        const cartData = JSON.parse(localStorage.getItem('natgrainCart') || '[]');
+        const emptyState = document.getElementById('emptyState');
+        const checkoutContent = document.getElementById('checkoutContent');
+        const summaryList = document.getElementById('summaryList');
+        const summaryTotal = document.getElementById('summaryTotal');
+        const payBtn = document.getElementById('payBtn');
+        const detailsForm = document.getElementById('detailsForm');
+
+        if (!cartData.length) {
+            emptyState.style.display = 'block';
+        } else {
+            checkoutContent.style.display = 'grid';
+            renderSummary();
+        }
+
+        function renderSummary() {
+            summaryList.innerHTML = cartData.map(item => `
+                <li class="summary-item">
+                    <div>
+                        <strong>${item.name}</strong>
+                        <div style="color:var(--muted);font-size:0.9rem;">Qty: ${item.qty}</div>
+                    </div>
+                    <div>₹${(item.qty * item.price).toLocaleString('en-IN')}</div>
+                </li>
+            `).join('');
+            const total = cartData.reduce((sum, item) => sum + item.qty * item.price, 0);
+            summaryTotal.textContent = `₹${total.toLocaleString('en-IN')}`;
+        }
+
+        payBtn.addEventListener('click', () => {
+            if (!cartData.length) {
+                alert('Your cart is empty.');
+                return;
+            }
+            if (!detailsForm.reportValidity()) {
+                return;
+            }
+            const total = cartData.reduce((sum, item) => sum + item.qty * item.price, 0);
+            const options = {
+                key: 'rzp_test_1234567890abcdef',
+                amount: total * 100,
+                currency: 'INR',
+                name: 'A2Z Retails',
+                description: 'Natgrain Mustard Oil Order',
+                image: 'images/natgrain.png',
+                handler: function (response) {
+                    alert('Payment Successful! Payment ID: ' + response.razorpay_payment_id);
+                    localStorage.removeItem('natgrainCart');
+                    window.location.href = 'index.html#products';
+                },
+                prefill: {
+                    name: document.getElementById('customerName').value,
+                    email: document.getElementById('customerEmail').value,
+                    contact: document.getElementById('customerPhone').value
+                },
+                notes: {
+                    address: document.getElementById('customerAddress').value,
+                    city: document.getElementById('customerCity').value,
+                    state: document.getElementById('customerState').value,
+                    pin: document.getElementById('customerPin').value,
+                    info: document.getElementById('customerNotes').value
+                },
+                theme: {
+                    color: '#005baa'
+                }
+            };
+            const razorpay = new Razorpay(options);
+            razorpay.open();
+        });
+    </script>
+</body>
+</html>
+

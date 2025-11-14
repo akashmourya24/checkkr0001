@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natgrain Mustard Oil Shop | A2Z Retails</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #005baa;
+            --secondary: #e31e24;
+            --accent: #f5b800;
+            --text: #1f2a37;
+            --muted: #6b7280;
+            --bg: #f8fafc;
+            --card: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Manrope', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+        }
+
+        .nav {
+            max-width: 1200px;
+            padding: 16px 24px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.05em;
+        }
+
+        .logo {
+            height: 60px;
+            width: auto;
+        }
+
+        .nav-actions a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-weight: 600;
+            color: var(--primary);
+            border: 1px solid rgba(0, 91, 170, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .nav-actions a:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .hero {
+            position: relative;
+            height: 60vh;
+            min-height: 360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        .hero video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            filter: brightness(0.55);
+        }
+
+        .hero-content {
+            position: relative;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-content h2 {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            margin-bottom: 16px;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            max-width: 640px;
+            margin: 0 auto 24px;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #1f2937;
+            box-shadow: 0 15px 30px rgba(245, 184, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header h3 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 26px;
+        }
+
+        .product-card {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 25px 50px rgba(15, 23, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .product-thumb {
+            height: 180px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #fef3c7, #fcd34d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .btn-outline {
+            flex: 1;
+            border: 1px solid rgba(15, 23, 42, 0.15);
+            padding: 12px;
+            border-radius: 12px;
+            background: transparent;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .cart-fab {
+            position: fixed;
+            right: 24px;
+            bottom: 28px;
+            border: none;
+            border-radius: 999px;
+            background: var(--primary);
+            color: #fff;
+            padding: 14px 28px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            box-shadow: 0 20px 35px rgba(0, 91, 170, 0.35);
+            cursor: pointer;
+            z-index: 150;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 9, 19, 0.55);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 200;
+        }
+
+        .cart-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: 420px;
+            max-width: 90%;
+            background: #fff2f6;
+            box-shadow: -10px 0 40px rgba(15, 23, 42, 0.25);
+            transform: translateX(100%);
+            transition: transform 0.35s ease;
+            z-index: 210;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-drawer.active {
+            transform: translateX(0);
+        }
+
+        .cart-drawer header {
+            padding: 28px 30px 16px;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-drawer header h3 {
+            letter-spacing: 0.15em;
+            font-size: 1.1rem;
+        }
+
+        .close-btn {
+            background: transparent;
+            border: none;
+            color: inherit;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+        .cart-body {
+            padding: 26px 30px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 14px;
+            padding-bottom: 22px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+        }
+
+        .cart-item:last-child {
+            border-bottom: 0;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .cart-thumb {
+            width: 68px;
+            height: 68px;
+            border-radius: 14px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+        }
+
+        .cart-details h4 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .cart-details span {
+            display: block;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .line-total {
+            font-weight: 700;
+            align-self: center;
+        }
+
+        .qty-pill {
+            justify-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid rgba(15, 23, 42, 0.16);
+            border-radius: 999px;
+            padding: 6px 10px;
+            font-weight: 600;
+        }
+
+        .qty-btn {
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            cursor: pointer;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .cart-footer {
+            padding: 22px 30px 28px;
+            background: #f7e1ea;
+            border-top: 1px solid rgba(15, 23, 42, 0.08);
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .cart-note {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: 16px;
+            background: #e11c1c;
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px 10px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        @media (max-width: 540px) {
+            .cart-drawer header h3 {
+                letter-spacing: 0.08em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav">
+            <img src="images/natgrain.png" alt="A2Z Retails" class="logo" height="60px">
+            <div class="nav-actions">
+                <a href="index.html#products">← Back to Products</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <video autoplay muted loop playsinline>
+            <source src="https://www.pexels.com/download/video/11378388/" type="video/mp4">
+        </video>
+        <div class="hero-content">
+            <h2>From Farm To Table</h2>
+            <p>Cold-pressed Natgrain mustard oil crafted with traditional wood-press techniques. Experience authentic aroma, bold flavor, and uncompromised purity.</p>
+            <button class="btn btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Browse Packs</button>
+        </div>
+    </section>
+
+    <section class="section" id="products">
+        <div class="section-header">
+            <h3>Choose Your Pack</h3>
+            <p>Sustainably sourced mustard seeds | Zero additives | Lab-certified purity</p>
+        </div>
+        <div class="products-grid" id="productList"></div>
+    </section>
+
+    <button class="cart-fab" id="cartFab" onclick="openCart()">
+        Bag (<span id="cartCount">0</span>)
+    </button>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <header>
+            <h3>LUXE BAG</h3>
+            <button class="close-btn" aria-label="Close bag" onclick="closeCart()">×</button>
+        </header>
+        <div class="cart-body" id="drawerBody">
+            <div class="empty-cart" id="drawerEmpty">No items yet. Add your favourite packs.</div>
+            <div id="drawerItems"></div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Subtotal</span>
+                <span id="drawerTotal">₹0</span>
+            </div>
+            <p class="cart-note">Shipping and taxes calculated at checkout.</p>
+            <button class="checkout-btn" id="drawerCheckout" disabled>Checkout</button>
+        </div>
+    </aside>
+
+    <script>
+        const products = [
+            { id: 1, name: 'Natgrain Mustard Oil 1L (Glass Bottle)', price: 399, icon: '🫙' },
+            { id: 2, name: 'Natgrain Mustard Oil 3L (Tin Pack)', price: 1125, icon: '🛢️' },
+            { id: 3, name: 'Natgrain Mustard Oil 5L (Family Pack)', price: 1799, icon: '🧴' },
+            { id: 4, name: 'Natgrain Mustard Oil 15L (Bulk)', price: 4699, icon: '🛒' }
+        ];
+
+        const cart = [];
+        const productList = document.getElementById('productList');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const cartDrawer = document.getElementById('cartDrawer');
+        const drawerItems = document.getElementById('drawerItems');
+        const drawerEmpty = document.getElementById('drawerEmpty');
+        const drawerTotal = document.getElementById('drawerTotal');
+        const drawerCheckout = document.getElementById('drawerCheckout');
+        const cartCount = document.getElementById('cartCount');
+        const cartFab = document.getElementById('cartFab');
+
+        function renderProducts() {
+            productList.innerHTML = products.map(product => `
+                <article class="product-card">
+                    <div class="product-thumb">${product.icon}</div>
+                    <div>
+                        <h4>${product.name}</h4>
+                        <p class="price">₹${product.price.toLocaleString('en-IN')}</p>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-outline" onclick="addToCart(${product.id})">Add to Cart</button>
+                        <button class="btn btn-primary" style="flex:1" onclick="buyNow(${product.id})">Buy Now</button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCart();
+        }
+
+        function updateCart() {
+            const total = cart.reduce((sum, item) => sum + item.qty * item.price, 0);
+            cartCount.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+            drawerTotal.textContent = `₹${total.toLocaleString('en-IN')}`;
+
+            if (!cart.length) {
+                drawerEmpty.style.display = 'block';
+                drawerItems.innerHTML = '';
+                drawerCheckout.disabled = true;
+                return;
+            }
+
+            drawerEmpty.style.display = 'none';
+            drawerCheckout.disabled = false;
+
+            drawerItems.innerHTML = cart.map(item => `
+                <article class="cart-item">
+                    <div class="cart-thumb">${item.icon}</div>
+                    <div class="cart-details">
+                        <h4>${item.name}</h4>
+                        <span>₹${item.price.toLocaleString('en-IN')} per unit</span>
+                        <div class="qty-pill">
+                            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+                            <span>${item.qty}</span>
+                            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                    <strong class="line-total">₹${(item.qty * item.price).toLocaleString('en-IN')}</strong>
+                </article>
+            `).join('');
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                const index = cart.indexOf(item);
+                cart.splice(index, 1);
+            }
+            updateCart();
+        }
+
+        function buyNow(id) {
+            addToCart(id);
+            openCart();
+        }
+
+        function openCart() {
+            cartOverlay.classList.add('active');
+            cartDrawer.classList.add('active');
+        }
+
+        function closeCart() {
+            cartOverlay.classList.remove('active');
+            cartDrawer.classList.remove('active');
+        }
+
+        function proceedToCheckout() {
+            if (!cart.length) {
+                alert('Please add items to your cart.');
+                return;
+            }
+            localStorage.setItem('natgrainCart', JSON.stringify(cart));
+            window.location.href = 'checkout.html';
+        }
+
+        cartOverlay.addEventListener('click', () => {
+            closeCart();
+        });
+
+        drawerCheckout.addEventListener('click', proceedToCheckout);
+
+        window.openCart = openCart;
+        window.closeCart = closeCart;
+
+        renderProducts();
+        updateCart();
+    </script>
+</body>
+</html>
+
